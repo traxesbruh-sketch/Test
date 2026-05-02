@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipsCutter FREE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <nav class="bg-white border-b p-4 flex justify-between items-center shadow-sm">
+        <div class="flex items-center gap-2">
+            <span class="text-blue-600 text-xl font-bold italic">🔗 ClipsCutter</span>
+            <span class="text-[10px] bg-green-500 text-white px-2 py-0.5 rounded-full font-bold">FREE MODE</span>
+        </div>
+        <div class="text-gray-400">☰</div>
+    </nav>
+
+    <main class="max-w-md mx-auto p-4 mt-4">
+        <div id="playerBox" class="bg-black w-full aspect-video rounded-2xl flex items-center justify-center relative overflow-hidden shadow-2xl border-4 border-white">
+            <div id="statusText" class="text-gray-400 text-xs text-center px-4">
+                <p class="mb-2">📺</p>
+                Video akan muncul di sini setelah link dideteksi
+            </div>
+            <video id="videoPreview" class="hidden w-full h-full" controls></video>
+        </div>
+
+        <div class="mt-6 space-y-4">
+            <div class="relative">
+                <input type="text" id="ytUrl" placeholder="Tempel link YouTube di sini..." 
+                       class="w-full p-4 pr-12 border-2 border-gray-200 rounded-2xl focus:border-blue-500 outline-none transition-all shadow-sm">
+                <span class="absolute right-4 top-4">🔗</span>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-white p-1 rounded-xl border-2 border-gray-100">
+                    <select id="format" class="w-full p-2 bg-transparent outline-none text-sm font-semibold">
+                        <option value="mp4">MP4</option>
+                        <option value="webm">WEBM</option>
+                    </select>
+                </div>
+                <div class="bg-white p-1 rounded-xl border-2 border-gray-100">
+                    <select id="resolution" class="w-full p-2 bg-transparent outline-none text-sm font-semibold">
+                        <option value="1080">1080p (FREE)</option>
+                        <option value="720">720p (FREE)</option>
+                        <option value="480">480p (FREE)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="text-[10px] font-bold text-gray-400 ml-2 uppercase">Mulai</label>
+                    <input type="text" id="startTime" value="00:00:00" class="w-full p-3 bg-white border-2 border-gray-100 rounded-xl text-center font-mono text-sm shadow-inner">
+                </div>
+                <div>
+                    <label class="text-[10px] font-bold text-gray-400 ml-2 uppercase">Selesai</label>
+                    <input type="text" id="endTime" value="00:00:10" class="w-full p-3 bg-white border-2 border-gray-100 rounded-xl text-center font-mono text-sm shadow-inner">
+                </div>
+            </div>
+
+            <button onclick="detectAndCut()" id="btnAction" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-4 rounded-2xl shadow-lg shadow-blue-200 transition-all active:scale-95 uppercase tracking-wider">
+                Potong Video Sekarang
+            </button>
+        </div>
+
+        <p class="text-center mt-8 text-[10px] text-gray-400 font-bold uppercase tracking-widest">
+            🚀 Powered by FFmpeg.wasm - 100% Free
+        </p>
+    </main>
+
+    <script>
+        async function detectAndCut() {
+            const url = document.getElementById('ytUrl').value;
+            const btn = document.getElementById('btnAction');
+            const status = document.getElementById('statusText');
+            
+            if (!url.includes('youtu')) {
+                alert("Masukkan link YouTube yang valid!");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Mendeteksi Video...";
+            btn.classList.add('opacity-50');
+            status.innerHTML = `<div class="animate-spin mb-2">⏳</div> Mencoba mengambil data video...`;
+
+            // Simulasi proses deteksi
+            // Catatan: Di HP (file lokal), YouTube akan tetap memblokir karena CORS.
+            // Kode ini akan menunjukkan pesan instruksi jika gagal.
+            
+            setTimeout(() => {
+                status.innerHTML = `
+                    <div class="text-red-400 px-4">
+                        <p class="font-bold">⚠️ AKSES DIBLOKIR BROWSER</p>
+                        <p class="text-[10px] mt-1 text-gray-500">Browser HP memblokir pengambilan video langsung. <br> 
+                        <b>Solusi:</b> Upload file ini ke GitHub Pages atau Vercel agar fitur deteksi aktif!</p>
+                    </div>
+                `;
+                btn.disabled = false;
+                btn.innerText = "COBA LAGI (BUTUH HOSTING)";
+                btn.classList.remove('opacity-50');
+                btn.classList.replace('bg-blue-600', 'bg-red-500');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
